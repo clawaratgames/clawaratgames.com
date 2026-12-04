@@ -20,7 +20,7 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-rad
 /* Header */
 .site-header { padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { width: 44px; height: 44px; border-radius: 12px; }
+.brand img { width: 44px; height: 44px; }
 .brand span { font: 800 24px/1 var(--display); color: var(--ink); }
 .nav { display: flex; gap: 8px; flex-wrap: wrap; font: 800 17px/1 'Nunito', sans-serif; }
 .nav a { padding: 12px 16px; border-radius: 999px; text-decoration: none; }
@@ -68,6 +68,18 @@ main { flex: 1 0 auto; width: 100%; }
 .steps p { font-size: 17px; line-height: 1.5; max-width: 320px; }
 .step-n { margin-top: 8px !important; width: 44px; height: 44px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 800 26px/44px var(--display) !important; }
 
+/* A peek inside: four systems, one picture each */
+.peek { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.peek li { background: var(--white); border-radius: 28px; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.peek-pic { height: 260px; border-radius: 20px; overflow: hidden; background: var(--sky); margin-bottom: 6px; }
+.peek-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+.peek-pic.gear { display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.peek-pic.gear img { width: 42%; height: auto; object-fit: contain; margin: 0 -4%; }
+.peek-pic.gear img:nth-child(2) { width: 50%; position: relative; z-index: 1; }
+.peek-pic.top img { object-position: 50% 0; }
+.peek-pic.far img { object-position: 50% 22%; }
+.peek p { font-size: 16px; line-height: 1.45; }
+
 /* Crew teaser: Minou + mystery silhouettes */
 .crew { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; max-width: 760px; }
 .crew li { background: var(--white); border-radius: 24px; padding: 12px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -108,7 +120,7 @@ main { flex: 1 0 auto; width: 100%; }
 /* Footer */
 .site-footer { background: var(--ink); color: var(--white); padding: 40px 24px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; font-size: 16px; }
-.site-footer .copy { font: 800 20px/1 var(--display); }
+.site-footer .copy { font: 800 20px/1 var(--display); display: flex; align-items: center; gap: 10px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
 .site-footer a { color: var(--white); }
 .site-footer a:hover { color: var(--accent); }
@@ -120,6 +132,11 @@ main { flex: 1 0 auto; width: 100%; }
   .band h2 { font-size: 36px; }
   .hero-phone { width: 220px; transform: none; }
   .crew { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .peek { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .peek li { padding: 8px 8px 14px; border-radius: 22px; }
+  .peek-pic { height: 190px; border-radius: 16px; }
+  .peek h3 { font-size: 18px; }
+  .peek p { font-size: 14px; }
   .steps { gap: 40px; }
   .steps .phone { max-width: 200px; }
   .tagline { font-size: 30px; }

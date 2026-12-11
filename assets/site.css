@@ -114,6 +114,14 @@ main { flex: 1 0 auto; width: 100%; }
 .doc .short { background: var(--cream); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
 .doc .short h2 { font-size: 24px; }
 
+/* Updates page: one card per release, newest first */
+.release { display: flex; flex-direction: column; gap: 12px; padding-top: 28px; border-top: 3px dashed var(--sky); }
+.rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ver { background: var(--accent); color: var(--ink); font: 800 20px/1 var(--display); padding: 8px 16px 6px; border-radius: 999px; }
+.rel-date { font-size: 16px; }
+.tag { align-self: flex-start; font: 800 15px/1 'Nunito', sans-serif; padding: 7px 14px; border-radius: 999px; background: var(--sky); }
+.tag.fix { background: var(--cream); }
+
 /* Contact and 404 card */
 .card-page { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
 .card { background: var(--white); border-radius: 32px; padding: 48px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }

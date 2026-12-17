@@ -25,6 +25,23 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-rad
 .nav { display: flex; gap: 8px; flex-wrap: wrap; font: 800 17px/1 'Nunito', sans-serif; }
 .nav a { padding: 12px 16px; border-radius: 999px; text-decoration: none; }
 .nav a[aria-current="page"] { background: var(--white); }
+.site-header .nav { margin-left: auto; }
+
+/* Language menu (5 languages, 17 Dec 2026): white button globe + language + arrow, the 5 languages in their own words */
+.lang { position: relative; font: 800 17px/1 'Nunito', sans-serif; }
+.lang summary { list-style: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; background: var(--white); border-radius: 999px; cursor: pointer; user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover { color: var(--accent); }
+.lang summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lang .code { display: none; }
+.lang .chev { transition: transform .15s; }
+.lang[open] summary { background: var(--ink); color: var(--white); }
+.lang[open] .chev { transform: rotate(180deg); }
+.lang ul { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; margin: 0; padding: 6px; list-style: none; min-width: 210px; background: var(--white); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); }
+.lang li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 0 14px; border-radius: 16px; text-decoration: none; }
+.lang li a:hover { background: var(--cream); color: var(--ink); }
+.lang li a[aria-current="true"] { background: var(--sky); }
+@media (prefers-reduced-motion: reduce) { .lang .chev { transition: none; } }
 
 main { flex: 1 0 auto; width: 100%; }
 
@@ -162,11 +179,31 @@ main { flex: 1 0 auto; width: 100%; }
   .pitch { font-size: 19px; }
   .hero .pill { padding: 14px 20px; font-size: 19px; }
   .doc article, .card { padding: 32px 20px; border-radius: 28px; }
-  .doc h1, .card h1 { font-size: 42px; }
+  .doc h1, .card h1 { font-size: 42px; hyphens: auto; overflow-wrap: break-word; }
   .card-page { padding: 24px 16px 56px; }
   .card { padding: 32px 16px; }
   .card .pill { padding: 14px 18px; gap: 8px; font-size: 17px; overflow-wrap: normal; }
+  /* Header on a phone: logo + language button on one line, the 4 links on the next (17 Dec 2026) */
+  .site-header { padding: 14px 16px 8px; gap: 8px; }
+  .brand { gap: 10px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand span { font-size: 21px; }
+  .site-header .nav { order: 3; width: 100%; margin: 0; gap: 0; font-size: 15px; justify-content: space-between; }
+  .site-header .nav a { padding: 10px 8px; white-space: nowrap; }
+  .lang { order: 2; margin-left: auto; font-size: 16px; }
+  .lang summary { gap: 6px; padding: 0 12px 0 10px; }
+  .lang .full { display: none; }
+  .lang .code { display: inline; }
 }
+@media (max-width: 350px) {
+  .brand { gap: 6px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand span { font-size: 17px; }
+  .doc h1, .card h1 { font-size: 36px; }
+}
+/* Privacy in another language: the English version prevails */
+.doc .lang-note { background: var(--sky); border-radius: 16px; padding: 12px 16px; font-size: 16px; }
+.doc .lang-note a { white-space: nowrap; }
 
 /* Home: what's new in the game (cards from the latest updates) */
 .news { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 24px; }
